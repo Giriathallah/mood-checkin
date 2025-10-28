@@ -1,0 +1,84 @@
+# =========================================
+# Node & Environment
+# =========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example     # keep template for docs
+
+# Build artifacts
+dist/
+build/
+coverage/
+.tmp/
+.cache/
+out/
+
+# =========================================
+# TypeScript
+# =========================================
+*.tsbuildinfo
+*.tscache
+*.d.ts
+
+# =========================================
+# Prisma
+# =========================================
+/prisma/migrations/dev.db-journal
+/prisma/dev.db
+/prisma/*.db
+/prisma/*.db-journal
+
+# Prisma generated client (auto built)
+src/generated/
+prisma/generated/
+
+# =========================================
+# Test & Benchmark Tools
+# =========================================
+/__tests__/
+*.spec.ts
+*.test.ts
+.k6-results/
+*.har
+k6-results.json
+
+# =========================================
+# Logs & Debug
+# =========================================
+logs/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# pino / pm2 logs
+pino.log
+pm2.log
+*.pm2
+
+# =========================================
+# Editor & OS Files
+# =========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+*.tmp
+
+# =========================================
+# Misc
+# =========================================
+/scripts/tmp/
+*.local.json
+*.backup
+*.orig

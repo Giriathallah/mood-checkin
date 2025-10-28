@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  // output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+
+
+model Mood {
+  id String @id @default(uuid())
+  user_id String
+  date DateTime @db.Date
+  mood_score Int
+  mood_label String? @db.Text
+  notes String? @db.Text
+  created_at DateTime @default(now()) @map("created_at")
+  updated_at DateTime @updatedAt @map("updated_at")
+
+
+  @@unique([user_id, date], name: "uniq_user_date")
+  @@index([user_id, date(sort: Desc)])
+  @@index([created_at(sort: Desc)])
+}
